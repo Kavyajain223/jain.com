@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinkedIn PDF Portfolio Builder</title>
+    <meta
+      name="description"
+      content="Create a modern portfolio website from your LinkedIn PDF in seconds."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <header class="site-header glass">
+      <a href="#hero" class="brand">✨ Portfolio Forge</a>
+      <nav class="top-nav">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="controls section reveal active">
+        <h1>Turn your LinkedIn PDF into a recruiter-ready portfolio</h1>
+        <p>
+          Upload your exported LinkedIn profile PDF and 2-3 personal photos to generate a polished,
+          single-page portfolio with smooth animations and clean information hierarchy.
+        </p>
+
+        <div class="upload-grid">
+          <label class="input-card glass" for="pdf-upload">
+            <span class="input-title">📄 LinkedIn Profile PDF</span>
+            <span class="input-help">Accepted: .pdf file exported from LinkedIn profile</span>
+            <input id="pdf-upload" type="file" accept="application/pdf" />
+          </label>
+
+          <label class="input-card glass" for="photo-upload">
+            <span class="input-title">🖼️ Personal Photos (2-3)</span>
+            <span class="input-help">Accepted: JPG / PNG / WebP</span>
+            <input id="photo-upload" type="file" accept="image/*" multiple />
+          </label>
+        </div>
+        <p id="status" class="status">Awaiting uploads…</p>
+      </section>
+
+      <section id="hero" class="hero section glass reveal">
+        <div class="hero-content">
+          <p class="eyebrow">👋 Hello, I’m</p>
+          <h2 id="profile-name">Your Name</h2>
+          <p id="profile-headline" class="headline">
+            Your professional headline from LinkedIn will appear here.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="#contact">Let’s Connect</a>
+            <a class="btn ghost" href="#experience">View Experience</a>
+          </div>
+          <ul class="quick-meta" id="quick-meta"></ul>
+        </div>
+
+        <div class="hero-visual">
+          <img
+            id="hero-image"
+            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=80"
+            alt="Profile"
+            loading="lazy"
+          />
+          <div class="floating-badge glass">🚀 Open to opportunities</div>
+        </div>
+      </section>
+
+      <section id="about" class="section reveal">
+        <h3>🙋‍♀️ About</h3>
+        <div class="about-grid">
+          <article class="glass about-card">
+            <p id="about-text">
+              Upload your LinkedIn PDF to auto-generate this summary. Add your own voice to make it stand
+              out.
+            </p>
+          </article>
+          <div class="about-gallery" id="about-gallery"></div>
+        </div>
+      </section>
+
+      <section id="experience" class="section reveal">
+        <h3>💼 Experience</h3>
+        <div id="experience-list" class="timeline"></div>
+      </section>
+
+      <section id="skills" class="section reveal">
+        <h3>🛠️ Skills</h3>
+        <div id="skills-list" class="skills-grid"></div>
+      </section>
+
+      <section id="education" class="section reveal">
+        <h3>🎓 Education</h3>
+        <div id="education-list" class="cards"></div>
+      </section>
+
+      <section id="contact" class="section reveal glass contact">
+        <h3>📬 Contact</h3>
+        <p id="contact-copy">
+          Interested in collaborating? Reach out through your preferred channel and let’s build something
+          impactful.
+        </p>
+        <div class="contact-links" id="contact-links">
+          <a class="btn primary" href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn ghost" href="mailto:hello@example.com">Email</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built with HTML, CSS, and JavaScript • Smooth scrolling • Glassmorphism • Responsive layout</p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
